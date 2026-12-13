@@ -1,8 +1,9 @@
 package config
 
 import (
+	"backend/internal/models"
 	"fmt"
-	// "backend/internal/models" 
+	// "backend/internal/models"
 
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
@@ -19,5 +20,18 @@ func ConnectDatabase() *gorm.DB {
 
 	fmt.Println("Berhasil terhubung ke database MySQL!")
 	DB = db
+
+	DB.AutoMigrate(
+		&models.User{},
+		&models.OtpCode{},
+		&models.Follow{},
+		&models.Post{},
+		&models.PostMedia{},
+		&models.Like{},
+		&models.Comment{},
+		&models.SavedPost{},
+		&models.Notification{},
+	)
+
 	return DB
 }

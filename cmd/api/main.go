@@ -32,6 +32,7 @@ func main() {
 	}
 
 	r := gin.Default()
+	r.Static("/uploads", "./uploads")
 
 	routes.AppRoutes(r, db)
 

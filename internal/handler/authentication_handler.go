@@ -95,7 +95,7 @@ func (h *AuthHandler) Register(c *gin.Context) {
 			AvatarURL:  input.AvatarUrl,
 			IsPrivate:  input.IsPrivate,
 			IsVerified: false,
-			Role:       "admin",
+			Role:       "user",
 		}
 
 		if err := tx.Create(&user).Error; err != nil {
